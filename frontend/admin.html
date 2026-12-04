@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小皮语音视频转换字幕实时翻译 · 管理后台</title>
+<link rel="icon" href="/assets/favicon.ico?v=20261204" sizes="any">
+<link rel="apple-touch-icon" href="/assets/favicon.png?v=20261204">
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+
+<div class="app admin-app" id="adminShell" hidden>
+  <aside class="rail">
+    <div class="brand">
+      <img class="brand-logo" src="/assets/logo-mark.png" alt="">
+      <span class="brand-text">
+        <b>小皮</b>
+        <small>语音视频转换字幕实时翻译</small>
+      </span>
+    </div>
+    <nav class="rail-nav">
+      <button data-anav="config" class="on"><span class="glyph">⚙</span>平台配置</button>
+      <button data-anav="price"><span class="glyph">◫</span>工具价格</button>
+      <button data-anav="users"><span class="glyph">☰</span>用户管理</button>
+      <button data-anav="monitor"><span class="glyph">◔</span>任务监控</button>
+      <button data-anav="feedback"><span class="glyph">✉</span>留言建议</button>
+      <button data-anav="orders"><span class="glyph">▤</span>订单管理</button>
+      <button data-anav="redeem"><span class="glyph">⌘</span>兑换码</button>
+      <button data-anav="settings"><span class="glyph">◈</span>运营设置</button>
+      <button data-anav="audit"><span class="glyph">≡</span>审计日志</button>
+    </nav>
+    <div class="rail-foot">
+      <div style="font-size:11.5px;color:var(--ink-3);padding:0 2px">
+        <div id="adminName">管理员</div>
+        <div class="mono" style="margin-top:2px" id="adminRole">超级管理员</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h2 id="admTitle">平台配置</h2>
+      <span class="crumb" id="admCrumb">所有密钥加密存储</span>
+      <div class="right">
+        <span class="pill green" id="admStatus"><i></i>配置已生效</span>
+        <div class="user-menu" id="admMenu">
+          <div class="avatar" id="admAvatar">管</div>
+          <div class="menu">
+            <div class="who"><b id="admMenuName">管理员</b><span id="admMenuRole">超级管理员</span></div>
+            <button id="admLogout">退出登录</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="views" id="adminViews">
+      <section class="view" data-aview="config"></section>
+      <section class="view" data-aview="price"></section>
+      <section class="view" data-aview="users"></section>
+      <section class="view" data-aview="monitor"></section>
+      <section class="view" data-aview="feedback"></section>
+      <section class="view" data-aview="orders"></section>
+      <section class="view" data-aview="redeem"></section>
+      <section class="view" data-aview="settings"></section>
+      <section class="view" data-aview="audit"></section>
+    </div>
+  </div>
+</div>
+
+<div class="auth" id="adminGate" hidden>
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <img src="/assets/logo-mark.png" alt="">
+        <span>小皮<small>语音视频转换字幕实时翻译</small></span>
+      </div>
+      <h2>管理后台登录</h2>
+      <div class="sub">使用管理员账号继续</div>
+      <form class="auth-form" id="adminForm">
+        <div class="f">
+          <label for="admUser">账号</label>
+          <input id="admUser" type="text" autocomplete="username" placeholder="管理员账号">
+        </div>
+        <div class="f">
+          <label for="admPass">密码</label>
+          <input id="admPass" type="password" autocomplete="current-password" placeholder="密码">
+        </div>
+        <div class="auth-error" id="admError"></div>
+        <button class="btn primary" type="submit" id="admSubmit">登录</button>
+      </form>
+<!--      <div class="auth-tip">开发环境默认账号：<b>admin</b> / <b>admin123</b><br>连续失败 5 次将锁定 15 分钟。</div>-->
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/frontend/.idea/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# 本地发布笔记，不公开
+.publish-guide.md

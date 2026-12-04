@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小皮语音视频转换字幕实时翻译</title>
+<link rel="icon" href="/assets/favicon.ico?v=20261204" sizes="any">
+<link rel="apple-touch-icon" href="/assets/favicon.png?v=20261204">
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+
+<div class="app" id="appShell" hidden>
+  <aside class="rail">
+    <div class="brand">
+      <img class="brand-logo" src="/assets/logo-mark.png" alt="">
+      <span class="brand-text">
+        <b>小皮</b>
+        <small>语音视频转换字幕实时翻译</small>
+      </span>
+    </div>
+    <nav class="rail-nav">
+      <button data-route="home" class="on"><span class="glyph">◧</span>工作台</button>
+      <button data-route="tasks"><span class="glyph">≡</span>我的任务<span class="n" id="railTaskCount"></span></button>
+      <button data-route="editor"><span class="glyph">✎</span>字幕编辑</button>
+      <button data-route="feedback"><span class="glyph">✉</span>留言建议</button>
+      <button data-route="billing"><span class="glyph">◈</span>积分与充值</button>
+    </nav>
+    <div class="rail-foot">
+      <div class="credit-box">
+        <div class="k">剩余积分</div>
+        <div class="v" id="railBal">—</div>
+        <div class="sub" id="railBucket">赠送 — / 充值 —</div>
+        <button class="cta" data-route="billing">充值</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h2 id="pcTitle">工作台</h2>
+      <span class="crumb" id="pcCrumb">工作台</span>
+      <div class="right">
+        <button class="btn sm" id="redeemBtn" data-route="billing">兑换码</button>
+        <span class="pill blue" id="topBalance"><i></i>余额 —</span>
+        <button class="btn primary sm" id="guestLoginBtn" hidden>登录 / 注册</button>
+        <div class="user-menu" id="userMenu">
+          <div class="avatar" id="avatarBtn">声</div>
+          <div class="menu">
+            <div class="who"><b id="menuName">—</b><span id="menuPhone">—</span></div>
+            <button id="menuProfile">个人资料</button>
+            <button id="menuRedeem">兑换码充值</button>
+            <button id="menuLogout">退出登录</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="views" id="views">
+      <section class="view" data-view="home"></section>
+      <section class="view" data-view="asr"></section>
+      <section class="view" data-view="translate"></section>
+      <section class="view" data-view="media"></section>
+      <section class="view" data-view="realtime"></section>
+      <section class="view" data-view="feedback"></section>
+      <section class="view" data-view="tasks"></section>
+      <section class="view" data-view="editor"></section>
+      <section class="view" data-view="billing"></section>
+    </div>
+  </div>
+</div>
+
+<div class="auth" id="authGate" hidden>
+  <div class="auth-card">
+    <button class="auth-back" id="authBack" hidden>← 先逛逛</button>
+    <div class="auth-logo">
+      <img src="/assets/logo-mark.png" alt="">
+      <span>小皮<small>语音视频转换字幕实时翻译</small></span>
+    </div>
+    <h2 id="authTitle">登录小皮</h2>
+    <div class="sub" id="authSub">用手机号继续，识别与字幕都在云端同步</div>
+    <div class="auth-tabs">
+      <button data-auth-tab="login" class="on">密码登录</button>
+      <button data-auth-tab="register">注册</button>
+    </div>
+
+    <form class="auth-form" id="authForm" autocomplete="off">
+      <div class="f">
+        <label for="authPhone">手机号</label>
+        <input id="authPhone" name="phone" type="text" inputmode="numeric" maxlength="11" placeholder="11 位手机号">
+      </div>
+      <div class="f" id="passwordField">
+        <label for="authPassword">密码</label>
+        <input id="authPassword" name="password" type="password" maxlength="32" placeholder="8–32 位，含字母与数字">
+      </div>
+      <div class="f hidden" id="confirmField">
+        <label for="authConfirm">确认密码</label>
+        <input id="authConfirm" type="password" maxlength="32" placeholder="再次输入密码">
+      </div>
+      <div class="f">
+        <label for="authCaptcha">图形验证码</label>
+        <div class="code-row">
+          <input id="authCaptcha" type="text" maxlength="6" placeholder="输入图中字符" autocomplete="off">
+          <img id="captchaImg" class="captcha-img" alt="点击刷新验证码" title="点击刷新验证码">
+        </div>
+      </div>
+      <div class="auth-error" id="authError"></div>
+      <button class="btn primary" type="submit" id="authSubmit">登录</button>
+    </form>
+
+    <div class="auth-tip" id="authTip">
+<!--      开发环境演示账号：<b>13800006021</b> / <b>demo1234</b>-->
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>
